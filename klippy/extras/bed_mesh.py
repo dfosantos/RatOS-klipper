@@ -98,7 +98,8 @@ class BedMesh:
         self.last_position = [0., 0., 0., 0.]
         self.log_points = config.getboolean('log_points', True)
         # Truncate the number of points logged. Zero is no truncation.
-        self.log_points_truncate = config.getint('log_points_truncate', 250, minval=0 )
+        self.log_points_truncate = config.getint(
+            'log_points_truncate', 250, minval=0)
         self.bmc = BedMeshCalibrate(config, self)
         self.z_mesh = None
         self.toolhead = None
@@ -252,8 +253,8 @@ class BedMesh:
             params = self.z_mesh.get_mesh_params()
             mesh_min = (params['min_x'], params['min_y'])
             mesh_max = (params['max_x'], params['max_y'])
-            # Note: get_probed_matrix() and get_mesh_matrix() can take several ms
-            # but are both reactor-yielding.
+            # Note: get_probed_matrix() and get_mesh_matrix() can take
+            # several ms but are both reactor-yielding.
             probed_matrix = self.z_mesh.get_probed_matrix()
             mesh_matrix = self.z_mesh.get_mesh_matrix()
             new_status['profile_name'] = self.z_mesh.get_profile_name()
@@ -1734,7 +1735,8 @@ class ProfileManager:
                 "Unable to save to profile [%s], the bed has not been probed"
                 % (prof_name))
             return
-        # Note: get_probed_matrix() can take several ms, but is reactor-yielding.
+        # Note: get_probed_matrix() can take several ms, but is
+        # reactor-yielding.
         probed_matrix = z_mesh.get_probed_matrix()
         mesh_params = z_mesh.get_mesh_params()
         configfile = self.printer.lookup_object('configfile')
